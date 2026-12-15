@@ -8,9 +8,9 @@ interface Message {
 }
 
 const SUGGESTIONS = [
-  "Tell me about Sefed Studio",
-  "What are Yared's core services?",
-  "Show me some portfolio projects",
+  "What has Yared built recently?",
+  "Tell me about the School ERP",
+  "Is Yared open to work?",
   "How can I contact Yared?"
 ];
 
@@ -19,7 +19,7 @@ export default function AIAssistant() {
     {
       id: "welcome",
       role: "model",
-      text: "Hello! I'm Yata's AI Guide. I can help you explore Yared's portfolio, Sefed Studio, his cinematography gear, and custom development services. Ask me anything!"
+      text: "Hi! I'm Yata's AI guide. Ask me about Yared's projects (School ERP, JARVIS, the Gondar traffic system…), his skills, Sefed Studio, or how to hire him."
     }
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -97,7 +97,7 @@ export default function AIAssistant() {
       {
         id: "welcome",
         role: "model",
-        text: "Hello! I'm Yata's AI Guide. I can help you explore Yared's portfolio, Sefed Studio, his cinematography gear, and custom development services. Ask me anything!"
+        text: "Hi! I'm Yata's AI guide. Ask me about Yared's projects (School ERP, JARVIS, the Gondar traffic system…), his skills, Sefed Studio, or how to hire him."
       }
     ]);
     setError(null);
@@ -249,7 +249,7 @@ export default function AIAssistant() {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           disabled={isLoading}
-          placeholder="Ask Sefed AI about services, gear, or projects..."
+          placeholder="Ask about projects, skills or hiring Yared..."
           className="flex-1 bg-white/[0.04] border border-white/[0.08] focus:border-red-500/40 focus:bg-white/[0.06] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none transition-all duration-200"
         />
         <button

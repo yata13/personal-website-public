@@ -112,12 +112,12 @@ export default function App() {
           <footer className="py-8 px-6 md:px-12 border-t border-white/[0.04]">
             <div className="max-w-[1440px] mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="font-mono text-[11px] text-zinc-500">
-                © {new Date().getFullYear()} <strong className="text-white font-semibold">Yared Tesfahun</strong> — Custom-built in Addis Ababa
+                © {new Date().getFullYear()} <strong className="text-white font-semibold">Yared Tesfahun</strong> — Built in Addis Ababa
               </div>
               <div className="font-mono text-[10px] text-zinc-500 flex flex-wrap gap-4 items-center tracking-wider">
-                <span>SEFED STUDIO Partner</span>
+                <span>CO-FOUNDER · SEFED STUDIO</span>
                 <span>·</span>
-                <span><span className="text-red-500">●</span> ACTIVE DEVELOPER</span>
+                <span><span className="text-red-500">●</span> OPEN TO WORK</span>
                 <span>·</span>
                 <span>Addis Ababa, Ethiopia</span>
               </div>

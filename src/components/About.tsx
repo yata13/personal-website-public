@@ -67,19 +67,22 @@ export default function About() {
           <div className="about-body">
             <div className="font-mono text-[10px] text-red-500 uppercase tracking-widest flex items-center gap-2 mb-3">
               <span className="w-6 h-[1px] bg-red-500"></span>
-              About · Key Operator
+              About · Who I am
             </div>
             <h2 className="text-3xl md:text-5xl font-sans font-bold tracking-tight text-white mb-6">
-              One brain behind the <span className="text-red-500">code</span> and the capture.
+              One person behind the <span className="text-red-500">code</span> and the camera.
             </h2>
             <p className="text-zinc-400 text-sm md:text-base mb-4 leading-relaxed">
-              I'm <strong className="text-white">Yared &quot;Yata&quot; Tesfahun</strong> — an independent full-stack developer and cinematographer based in <strong className="text-white">Addis Ababa, Ethiopia</strong>, collaborating with <strong className="text-white">Sefed Studio</strong>.
+              I'm <strong className="text-white">Yared &quot;Yata&quot; Tesfahun</strong> — a self-taught full-stack developer and videographer from <strong className="text-white">Gondar</strong>, based in <strong className="text-white">Addis Ababa, Ethiopia</strong>. I'm the co-founder and Tech Director of <strong className="text-white">Sefed Studio</strong>.
             </p>
             <p className="text-zinc-400 text-sm md:text-base mb-4 leading-relaxed">
-              With over <strong className="text-white">3 years of professional experience</strong> and <strong className="text-white">5 major full-stack projects shipped</strong> (including the official Visit Gondar app and Bella Store), I bridge the gap between technical architecture and visual conversion. I fluently read and code in <strong className="text-white">10+ programming languages</strong> — including JS, Java, C, C++, Python, Node, React, TypeScript, Bash, SQL, and MongoDB.
+              For <strong className="text-white">3 years</strong> I've been building real systems: a <strong className="text-white">multi-school ERP</strong> on Supabase, a <strong className="text-white">traffic control system</strong> for Gondar's bajaj drivers, a tourism platform for my home city, and <strong className="text-white">JARVIS</strong>, a voice AI that runs fully on my own PC. I work mostly in <strong className="text-white">React, TypeScript, Node.js and Supabase / PostgreSQL</strong>, with Flutter for mobile.
+            </p>
+            <p className="text-zinc-400 text-sm md:text-base mb-4 leading-relaxed">
+              I build for the Ethiopian reality — Amharic and English side by side, phones first, Telebirr and cash — and I use AI tools every day to ship faster, while I design and own the system myself.
             </p>
             <p className="text-zinc-400 text-sm md:text-base mb-8 leading-relaxed">
-              Clean algorithms and high-uptime architectures by day, dynamic framing and cinema color grading by night.
+              Code by day, camera by night: I also shoot and edit brand video on a Sony A7 IV, so one person can take your product from database to launch video.
             </p>
 
             {/* Verified Certification */}

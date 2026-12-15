@@ -95,7 +95,8 @@ const iconMap: Record<string, React.ComponentType<any>> = {
   search: Search,
   "trending-up": TrendingUp,
   video: Video,
-  rss: Rss
+  rss: Rss,
+  cpu: Cpu
 };
 
 export default function Services() {
@@ -123,13 +124,13 @@ export default function Services() {
         <div className="mb-20 max-w-3xl">
           <div className="font-mono text-[9px] text-red-500 uppercase tracking-[0.25em] flex items-center gap-2.5 mb-4">
             <span className="w-6 h-[1.5px] bg-[#EF4444] inline-block"></span>
-            Unified Strategic Pipeline
+            What I do
           </div>
           <h2 className="text-3xl md:text-5xl font-sans font-black tracking-tighter text-white">
-            Six pillars of digital construction.
+            Five things I build — end to end.
           </h2>
           <p className="text-zinc-400 text-xs md:text-sm leading-relaxed mt-4">
-            Every core discipline is synchronized directly into a singular workflow pipeline. No disconnected systems. No broken handoffs. Just smooth, high-fidelity deployment.
+            From the database to the launch video. One person, one plan, no broken handoffs between a developer, a marketer and a camera crew.
           </p>
         </div>
 

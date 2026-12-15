@@ -11,10 +11,10 @@ export default function Header() {
 
   const roles = [
     "Full-Stack Developer",
-    "Systems Architect",
-    "Technical SEO Specialist",
-    "Sefed Studio Engineer",
-    "Digital Product Builder"
+    "ERP & Business Systems",
+    "AI Assistant Builder",
+    "Videographer",
+    "Co-founder · Sefed Studio"
   ];
 
   // Up-time recorder simulator
@@ -102,9 +102,9 @@ export default function Header() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
             </span>
-            LIVE COMPILE
+            OPEN TO WORK
           </span>
-          · INDEPENDENT DEVELOPER · ADDIS ABABA
+          · ADDIS ABABA · REMOTE
         </div>
 
         {/* Massive Display Brand Typography - sits cleanly with perfect editorial contrast */}
@@ -121,17 +121,16 @@ export default function Header() {
         <div className="relative z-30 grid grid-cols-1 md:grid-cols-2 gap-8 items-end w-full">
           <div className="max-w-md">
             <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-6">
-              I draft robust full-stack code, 
-              <strong className="text-white font-semibold"> rank pages on page one of Google</strong>, 
-              design performance SEO blueprints, and capture digital assets in pristine 4K.
+              I build <strong className="text-white font-semibold">full-stack web apps, ERP systems and AI assistants</strong> —
+              and I shoot the video that sells them. React · Node.js · Supabase · Sony A7 IV.
             </p>
             <div className="flex flex-wrap gap-3 mb-6">
               <a href="#work" className="font-mono text-xs bg-red-600 text-white hover:bg-red-500 px-5 py-3 rounded-lg flex items-center gap-2 transition-all font-semibold hover:shadow-[0_0_15px_rgba(239,68,68,0.35)] no-shutter">
-                View codebase
+                See my work
                 <span className="w-1.5 h-1.5 border-t-2 border-r-2 border-white transform rotate-45" />
               </a>
               <a href="#contact" className="font-mono text-xs text-white border border-white/[0.1] hover:border-red-500/50 bg-white/[0.01] px-5 py-3 rounded-lg hover:text-red-500 transition-colors no-shutter">
-                Start Project
+                Hire me
               </a>
             </div>
             <div className="flex gap-4 font-mono text-[11px] text-zinc-500">
@@ -157,30 +156,30 @@ export default function Header() {
               <div className="flex flex-col gap-0.5 md:items-end">
                 <span className="text-white font-bold flex items-center gap-1.5">
                   <Cpu size={12} className="text-red-500" />
-                  VITE + CJS
+                  REACT · NODE
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Engine</span>
+                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Stack</span>
               </div>
               <div className="flex flex-col gap-0.5 md:items-end">
                 <span className="text-white font-bold flex items-center gap-1.5">
                   <Activity size={12} className="text-red-500" />
-                  14ms
+                  13
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Latency</span>
+                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Projects</span>
               </div>
               <div className="flex flex-col gap-0.5 md:items-end">
                 <span className="text-white font-bold flex items-center gap-1.5">
                   <Layers size={12} className="text-red-500" />
-                  24MB
+                  EN · አማ
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Memory footprint</span>
+                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Languages</span>
               </div>
               <div className="flex flex-col gap-0.5 md:items-end">
                 <span className="text-white font-bold flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
                   {recTime}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-zinc-500">Uptime</span>
+                <span className="text-[9px] uppercase tracking-widest text-zinc-500">On this page</span>
               </div>
             </div>
           </div>

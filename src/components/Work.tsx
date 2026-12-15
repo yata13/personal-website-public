@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { ArrowUpRight, FolderGit2, X, ExternalLink, ShieldCheck, Terminal, Globe, MousePointerClick, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, FolderGit2, X, ExternalLink, ShieldCheck, Terminal, Globe, MousePointerClick, ChevronLeft, ChevronRight, Github } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS } from "../data";
 import { Project } from "../types";
@@ -7,12 +7,14 @@ import ImageGallery from "./ImageGallery";
 
 export default function Work() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<"live" | "all">("all");
+  const [filter, setFilter] = useState<"new" | "live" | "all">("all");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const filteredProjects = filter === "live"
     ? PROJECTS.filter(p => !!p.liveUrl)
-    : PROJECTS;
+    : filter === "new"
+      ? PROJECTS.filter(p => !!p.isNew)
+      : PROJECTS;
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -38,17 +40,27 @@ export default function Work() {
               MY SELECTED PORTFOLIO
             </div>
             <h2 className="text-3xl md:text-5xl font-sans font-black tracking-tighter text-white">
-              Systems I have built.
+              Things I have built.
             </h2>
             <p className="text-zinc-400 text-xs md:text-sm leading-relaxed mt-4">
-              An interactive repository of production apps and full-stack solutions. 
-              Use the filter switch or the navigation buttons to explore the portfolio.
+              Newest first: business systems, AI tools, client websites and apps.
+              Tap a card to see screenshots, features and the code.
             </p>
           </div>
 
           {/* Interactive filter switcher and custom navigation buttons */}
           <div className="flex flex-wrap items-center gap-4 self-start md:self-end">
             <div className="flex bg-white/[0.02] border border-white/[0.08] p-1 rounded-xl">
+              <button
+                onClick={() => setFilter("new")}
+                className={`px-4 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider transition-all duration-300 ${
+                  filter === "new"
+                    ? "bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/20 font-bold"
+                    : "text-zinc-400 hover:text-white border border-transparent"
+                }`}
+              >
+                New 2026 ({PROJECTS.filter(p => !!p.isNew).length})
+              </button>
               <button
                 onClick={() => setFilter("live")}
                 className={`px-4 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider transition-all duration-300 ${
@@ -57,7 +69,7 @@ export default function Work() {
                     : "text-zinc-400 hover:text-white border border-transparent"
                 }`}
               >
-                Live Production ({PROJECTS.filter(p => !!p.liveUrl).length})
+                Live ({PROJECTS.filter(p => !!p.liveUrl).length})
               </button>
               <button
                 onClick={() => setFilter("all")}
@@ -67,7 +79,7 @@ export default function Work() {
                     : "text-zinc-400 hover:text-white border border-transparent"
                 }`}
               >
-                All Systems ({PROJECTS.length})
+                All ({PROJECTS.length})
               </button>
             </div>
 
@@ -114,14 +126,19 @@ export default function Work() {
                       </span>
                       
                       <div className="flex items-center gap-2">
+                        {project.label && (
+                          <span className="text-[8px] tracking-wider font-mono text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded font-bold uppercase select-none">
+                            {project.label}
+                          </span>
+                        )}
                         {project.liveUrl ? (
                           <span className="flex items-center gap-1 text-[8px] tracking-wider font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-normal uppercase select-none">
                             <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
-                            Live Production
+                            Live
                           </span>
                         ) : (
                           <span className="text-[8px] tracking-wider font-mono text-zinc-400 bg-white/[0.03] px-2 py-0.5 rounded font-normal uppercase select-none">
-                            Local Host
+                            {project.repoUrl ? "Open source" : "Screenshots"}
                           </span>
                         )}
                       </div>
@@ -148,7 +165,7 @@ export default function Work() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
                         <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center z-10">
                           <span className="font-mono text-[8px] uppercase tracking-widest text-zinc-300 bg-black/40 backdrop-blur-md px-2 py-1 rounded">
-                            SYSTEM PREVIEW
+                            {project.images.length > 1 ? `${project.images.length} SCREENS` : "PREVIEW"}
                           </span>
                         </div>
                       </div>
@@ -175,9 +192,21 @@ export default function Work() {
                         onClick={() => setSelectedProject(project)}
                         className="flex-1 inline-flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-widest text-white bg-white/[0.03] hover:bg-white/[0.08] hover:text-white px-3 py-2 rounded-md transition-all duration-300 h-9"
                       >
-                        <span>Inspect System Specs</span>
+                        <span>View details</span>
                         <ArrowUpRight size={12} />
                       </button>
+
+                      {project.repoUrl && (
+                        <a 
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-zinc-300 hover:text-white transition-colors shrink-0"
+                          title="View code on GitHub"
+                        >
+                          <Github size={13} />
+                        </a>
+                      )}
 
                       {project.liveUrl && (
                         <a 
@@ -202,7 +231,7 @@ export default function Work() {
         <div className="mt-16 pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-zinc-500 gap-4">
           <span className="flex items-center gap-1.5 select-none">
             <FolderGit2 size={12} className="text-red-500" />
-            <span>PORTFOLIO INDEX · SELECTED ARCHITECTURE</span>
+            <span>MORE ON GITHUB · <a href="https://github.com/yata13" target="_blank" rel="noopener noreferrer" className="hover:text-red-500">github.com/yata13</a></span>
           </span>
           <span className="select-none text-[10px]">
             &copy; {new Date().getFullYear()} YARED TESFAHUN · ADDIS ABABA
@@ -237,7 +266,7 @@ export default function Work() {
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="font-mono text-xs text-red-500 font-bold tracking-wider uppercase bg-red-500/10 px-2 py-0.5 rounded">
-                      SYSTEM {selectedProject.fno}
+                      {selectedProject.fno}{selectedProject.year ? ` · ${selectedProject.year}` : ""}
                     </span>
                     <span className="text-zinc-600 font-mono text-xs">·</span>
                     <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">
@@ -273,7 +302,7 @@ export default function Work() {
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-2 select-none">
-                      Architectural Overview
+                      Overview
                     </h4>
                     <p className="text-zinc-300 text-xs md:text-sm leading-relaxed">
                       {selectedProject.longDescription || selectedProject.description}
@@ -284,7 +313,7 @@ export default function Work() {
                   {selectedProject.features && selectedProject.features.length > 0 && (
                     <div>
                       <h4 className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-2 select-none">
-                        Core System Features
+                        Key features
                       </h4>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {selectedProject.features.map((feature, i) => (
@@ -300,7 +329,7 @@ export default function Work() {
                   {/* Tech stack badges expanded */}
                   <div>
                     <h4 className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider mb-2 select-none">
-                      Core Technologies Utilized
+                      Built with
                     </h4>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedProject.tags.map((tag) => (
@@ -319,36 +348,43 @@ export default function Work() {
 
               {/* Action Footer */}
               <div className="p-5 border-t border-white/5 bg-zinc-950/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-                {selectedProject.liveUrl ? (
-                  <>
-                    <div className="text-[11px] font-mono text-zinc-500 flex items-center gap-1.5 select-none">
-                      <Globe size={12} className="text-emerald-500" />
-                      <span>Production environment is fully hosted & responsive.</span>
-                    </div>
+                <div className="text-[11px] font-mono text-zinc-500 flex items-start sm:items-center gap-1.5">
+                  {selectedProject.liveUrl ? (
+                    <>
+                      <Globe size={12} className="text-emerald-500 shrink-0" />
+                      <span>Live and online — try it yourself.</span>
+                    </>
+                  ) : (
+                    <>
+                      <Terminal size={13} className="text-red-500 shrink-0 mt-0.5 sm:mt-0" />
+                      <span>{selectedProject.repoUrl ? "Code is public on GitHub." : "Private build — screenshots above."}</span>
+                    </>
+                  )}
+                </div>
+                <div className="flex w-full sm:w-auto gap-2">
+                  {selectedProject.repoUrl && (
+                    <a
+                      href={selectedProject.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-white bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition-all px-5 py-2.5 rounded-lg shrink-0"
+                    >
+                      <Github size={13} />
+                      <span>Code</span>
+                    </a>
+                  )}
+                  {selectedProject.liveUrl && (
                     <a 
                       href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-zinc-200 transition-all px-5 py-2.5 rounded-lg shrink-0"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-black bg-white hover:bg-zinc-200 transition-all px-5 py-2.5 rounded-lg shrink-0"
                     >
-                      <span>Launch Live App</span>
+                      <span>Open live</span>
                       <ExternalLink size={13} />
                     </a>
-                  </>
-                ) : (
-                  <>
-                    <div className="text-[11px] font-mono text-zinc-500 flex items-start sm:items-center gap-1.5">
-                      <Terminal size={13} className="text-red-500 shrink-0 mt-0.5 sm:mt-0" />
-                      <span>Local system host. Interactive screenshots rendered above.</span>
-                    </div>
-                    <button 
-                      disabled
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-zinc-600 bg-white/[0.03] border border-white/[0.08] px-5 py-2.5 rounded-lg cursor-not-allowed shrink-0 select-none"
-                    >
-                      <span>Local System Only</span>
-                    </button>
-                  </>
-                )}
+                  )}
+                </div>
               </div>
 
             </motion.div>

@@ -1,167 +1,162 @@
 import React from "react";
-import { Camera, Code2, Users, CheckSquare } from "lucide-react";
+import { Camera, Code2, Clapperboard, Box, ArrowUpRight } from "lucide-react";
 
-// Real image URLs provided by user
+// Founder portraits
 const yaredImg = "https://i.postimg.cc/DywCFWpL/photo-5-2025-03-06-21-09-42.jpg";
-const cousinImg = "https://i.postimg.cc/YqPxHdWM/photo-2026-06-23-15-03-29.jpg";
+const henokImg = "https://i.postimg.cc/YqPxHdWM/photo-2026-06-23-15-03-29.jpg";
+
+// Sefed Studio brand colours (from the brand book)
+const GOLD = "#D5A562";
+const CREAM = "#EEEBE9";
+const ESPRESSO = "#16110C";
+
+const SERVICES = [
+  { icon: Clapperboard, title: "Video", text: "Brand films, event coverage and social video — shot and edited in-house." },
+  { icon: Camera, title: "Photo", text: "Product, portrait and event photography for brands and businesses." },
+  { icon: Box, title: "3D & VFX", text: "3D animation, motion graphics and visual effects for ads and films." },
+  { icon: Code2, title: "Web & Systems", text: "Websites, apps and business systems — built by our tech side." },
+];
+
+const CLIENTS = [
+  "Jenboro Gym & Spa",
+  "Moon Fitness Center",
+  "Nesib Beauty & Spa",
+  "Lola Makeup Studio",
+  "Novella's Couture",
+  "Enku",
+];
 
 export default function SefedStudio() {
   return (
-    <section 
-      id="sefed-studio" 
-      className="my-8 md:my-12 mx-4 md:mx-10 py-12 md:py-16 px-6 md:px-12 rounded-[2.5rem] md:rounded-[4.5rem] bg-gradient-to-br from-white via-zinc-50 to-zinc-100 text-[#0E0E10] border border-zinc-200 shadow-[0_35px_85px_-20px_rgba(0,0,0,0.12)] relative overflow-hidden"
+    <section
+      id="sefed-studio"
+      className="my-8 md:my-12 mx-4 md:mx-10 py-12 md:py-16 px-6 md:px-12 rounded-[2.5rem] md:rounded-[4rem] relative overflow-hidden border"
+      style={{ background: ESPRESSO, borderColor: "rgba(213,165,98,0.18)", color: CREAM }}
     >
-      {/* Premium custom "strange" geometric waves and grid pattern overlay */}
-      <div className="absolute inset-0 opacity-[0.08] pointer-events-none">
+      {/* Woven sefed pattern (the traditional woven tray the studio is named after) */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.07]" aria-hidden="true">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <pattern id="tech-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.75" />
-              <circle cx="20" cy="20" r="1.2" fill="currentColor" />
+            <pattern id="sefed-weave" width="56" height="56" patternUnits="userSpaceOnUse">
+              <circle cx="28" cy="28" r="22" fill="none" stroke={GOLD} strokeWidth="1" />
+              <circle cx="28" cy="28" r="14" fill="none" stroke={GOLD} strokeWidth="1" strokeDasharray="3 4" />
+              <circle cx="28" cy="28" r="6" fill="none" stroke={GOLD} strokeWidth="1" />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#tech-grid)" className="text-zinc-600" />
-          
-          {/* Futuristic flowing wavy lines to give a strange, premium pattern feel */}
-          <path d="M-100,120 Q150,20 400,220 T900,70 T1400,270 T1900,20" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-zinc-500" />
-          <path d="M-100,170 Q150,70 400,270 T900,120 T1400,320 T1900,70" fill="none" stroke="currentColor" strokeWidth="1" className="text-zinc-500" strokeDasharray="4 4" />
-          <path d="M-100,220 Q150,120 400,320 T900,170 T1400,370 T1900,120" fill="none" stroke="currentColor" strokeWidth="0.75" className="text-zinc-600" />
-          
-          <path d="M-50,420 Q250,220 600,520 T1200,320 T1800,570" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-zinc-500" />
-          <path d="M-50,470 Q250,270 600,570 T1200,370 T1800,620" fill="none" stroke="currentColor" strokeWidth="1" className="text-zinc-500" strokeDasharray="3 3" />
+          <rect width="100%" height="100%" fill="url(#sefed-weave)" />
         </svg>
       </div>
-      
-      <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-zinc-200 via-zinc-100/50 to-transparent pointer-events-none" />
+      <div
+        className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full blur-[140px] pointer-events-none"
+        style={{ background: "rgba(213,165,98,0.18)" }}
+      />
 
       <div className="max-w-[1440px] mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="mb-8 text-left">
-          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-black/10 border border-black/20 mb-4">
-            <span className="text-black font-bold font-sans text-[11px] select-none animate-pulse">ሰ</span>
-            <span className="font-mono text-[9px] tracking-widest font-extrabold uppercase text-black">PARTNER STUDIO</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-sans font-black tracking-tight text-black">
-            About Sefed Studio
-          </h2>
-          <p className="text-zinc-900 text-xs md:text-sm mt-3 max-w-3xl font-medium">
-            A creative union of custom technology, digital marketing, and high-definition cinematography.
-          </p>
-        </div>
-
-        {/* 2-Column Split: Dual individual frames Left, Narrative Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Portrait Framed Elements Side-by-Side */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              
-              {/* Frame 1: Yared - Tech Director */}
-              <div className="relative group">
-                <div className="relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/50 shadow-md hover:shadow-lg transition-all duration-300">
-                  <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl relative">
-                    <img 
-                      src={yaredImg} 
-                      alt="Yared Tesfahun - Tech Director" 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  
-                  <div className="p-4">
-                    <span className="font-mono text-[9px] tracking-widest text-[#EF4444] block font-bold">// TECH DIRECTOR</span>
-                    <strong className="text-sm text-zinc-950 block mt-0.5">Yared Tesfahun</strong>
-                  </div>
-                </div>
-              </div>
- 
-              {/* Frame 2: Cousin - Media Director */}
-              <div className="relative group">
-                <div className="relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/50 shadow-md hover:shadow-lg transition-all duration-300">
-                  <div className="aspect-[4/5] w-full overflow-hidden rounded-t-2xl relative">
-                    <img 
-                      src={cousinImg} 
-                      alt="Cousin - Media Director" 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  
-                  <div className="p-4">
-                    <span className="font-mono text-[9px] tracking-widest text-[#EF4444] block font-bold">// MEDIA DIRECTOR</span>
-                    <strong className="text-sm text-zinc-950 block mt-0.5">Henok Gebreslase</strong>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            <div className="text-center">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[9px] text-zinc-900 tracking-wider font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                CO-FOUNDING PARTNERS · ADDIS ABABA
+        {/* Header */}
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <div
+              className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full mb-4 border"
+              style={{ borderColor: "rgba(213,165,98,0.35)", background: "rgba(213,165,98,0.08)" }}
+            >
+              <span className="font-bold font-sans text-[12px] select-none" style={{ color: GOLD }}>ሰ</span>
+              <span className="font-mono text-[9px] tracking-widest font-extrabold uppercase" style={{ color: GOLD }}>
+                My studio · ሰፌድ ስቱዲዮ
               </span>
             </div>
-          </div>
-
-          {/* Narrative Content */}
-          <div className="lg:col-span-6 space-y-6">
-            <h3 className="text-xl md:text-2xl font-bold font-sans text-black tracking-tight">
-              Merging cinema artistry with robust custom code.
-            </h3>
-            
-            <p className="text-zinc-900 text-sm md:text-base font-medium leading-relaxed">
-              Founded in Addis Ababa, Sefed Studio is our collaborative creative agency. We specialize in building powerful digital identities. By merging bespoke web solutions with cinema-grade media production, we help brands establish a prominent, high-fidelity presence that captures attention.
+            <h2 className="text-4xl md:text-6xl font-sans font-black tracking-tight leading-[0.95]" style={{ color: CREAM }}>
+              Sefed Studio<span style={{ color: GOLD }}>.</span>
+              <span className="block text-2xl md:text-4xl mt-2" style={{ color: GOLD }}>Everything Digital.</span>
+            </h2>
+            <p className="text-sm md:text-base mt-4 max-w-2xl leading-relaxed" style={{ color: "rgba(238,235,233,0.75)" }}>
+              A creative studio in Addis Ababa that I co-founded with Henok Gebreslase. A <em>sefed</em> (ሰፌድ) is the woven
+              tray found in almost every Ethiopian home — many threads woven into one. That's our team: video, photo,
+              3D and code under one roof.
             </p>
-
-            {/* Structured capabilities matrix checklist */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="flex items-start gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-black/10 border border-black/20 flex items-center justify-center text-black shrink-0 mt-0.5 animate-pulse">
-                  <CheckSquare size={11} className="text-black" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-extrabold text-black">Web &amp; Tech Engineering</h4>
-                  <p className="text-zinc-900 text-[11px] leading-relaxed font-medium">Bespoke React apps, SEO optimization, and database architecture.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-black/10 border border-black/20 flex items-center justify-center text-black shrink-0 mt-0.5">
-                  <Camera size={11} className="text-black" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-extrabold text-black">Cinematography &amp; Media</h4>
-                  <p className="text-zinc-900 text-[11px] leading-relaxed font-medium">Directing, 4K lookbooks, commercials, and DaVinci post-production.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-black/10 border border-black/20 flex items-center justify-center text-black shrink-0 mt-0.5">
-                  <Users size={11} className="text-black" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-extrabold text-black">Marketing &amp; Branding</h4>
-                  <p className="text-zinc-900 text-[11px] leading-relaxed font-medium">Unified copy strategies, visual identity, and social architectures.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-black/10 border border-black/20 flex items-center justify-center text-black shrink-0 mt-0.5">
-                  <span className="text-black font-bold font-sans text-[10px] select-none">ሰ</span>
-                </div>
-                <div>
-                  <h4 className="text-xs font-extrabold text-black">Creative Design Solutions</h4>
-                  <p className="text-zinc-900 text-[11px] leading-relaxed font-medium">High-fidelity prototypes, graphics suites, and user flows.</p>
-                </div>
-              </div>
-            </div>
-
           </div>
 
+          <a
+            href="https://sefeds.pro.et"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="self-start md:self-end inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest px-5 py-3 rounded-lg transition-all hover:opacity-90 no-shutter"
+            style={{ background: GOLD, color: ESPRESSO }}
+          >
+            Visit sefeds.pro.et
+            <ArrowUpRight size={14} />
+          </a>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Founders */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+            {[
+              { img: yaredImg, role: "Tech Director", name: "Yared Tesfahun" },
+              { img: henokImg, role: "Media Director · 3D & VFX", name: "Henok Gebreslase" },
+            ].map((p) => (
+              <div
+                key={p.name}
+                className="group overflow-hidden rounded-2xl border"
+                style={{ borderColor: "rgba(213,165,98,0.2)", background: "rgba(238,235,233,0.03)" }}
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden">
+                  <img
+                    src={p.img}
+                    alt={`${p.name} — ${p.role}, Sefed Studio`}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-4">
+                  <span className="font-mono text-[9px] tracking-widest block font-bold uppercase" style={{ color: GOLD }}>
+                    // {p.role}
+                  </span>
+                  <strong className="text-sm block mt-0.5" style={{ color: CREAM }}>{p.name}</strong>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Services + clients */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {SERVICES.map(({ icon: Icon, title, text }) => (
+                <div
+                  key={title}
+                  className="rounded-2xl p-5 border"
+                  style={{ borderColor: "rgba(213,165,98,0.16)", background: "rgba(238,235,233,0.03)" }}
+                >
+                  <div
+                    className="w-9 h-9 rounded-full flex items-center justify-center mb-3"
+                    style={{ background: "rgba(213,165,98,0.12)" }}
+                  >
+                    <Icon size={16} style={{ color: GOLD }} />
+                  </div>
+                  <h4 className="text-base font-bold" style={{ color: CREAM }}>{title}</h4>
+                  <p className="text-[12px] leading-relaxed mt-1" style={{ color: "rgba(238,235,233,0.65)" }}>{text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-2xl p-5 border" style={{ borderColor: "rgba(213,165,98,0.16)" }}>
+              <div className="font-mono text-[9px] tracking-[0.2em] uppercase mb-3" style={{ color: GOLD }}>
+                Worked with
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {CLIENTS.map((c) => (
+                  <span
+                    key={c}
+                    className="text-[12px] font-semibold px-3 py-1.5 rounded-full border"
+                    style={{ borderColor: "rgba(238,235,233,0.14)", color: CREAM }}
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

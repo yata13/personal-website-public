@@ -8,8 +8,12 @@ export interface Project {
   role?: string;
   longDescription?: string;
   features?: string[];
-  mockupType?: "fashion" | "chat" | "realestate" | "gondar" | "erp" | "banking" | "luxury";
+  mockupType?: string;
   images?: string[];
+  repoUrl?: string;      // public GitHub repo
+  label?: string;        // small chip, e.g. "NEW", "CLIENT", "IN BUILD"
+  isNew?: boolean;       // shows in the "New" filter
+  year?: string;
 }
 
 export interface Service {
